@@ -10,7 +10,7 @@
 
 ## Objetivos
 
-* Conocer los fundamentos teóricos: conceptos matemáticos formales fundamentales de la computación y el uso de modelos para solucionar problemas que subyacen los procesos de computación
+* Conocer los conceptos matemáticos formales fundamentales de la computación y diseñar modelos para solucionar problemas que subyacen los procesos de computación
 
 ## Distintos nombres
 
@@ -42,23 +42,29 @@
 * Buscadores textuales
 * Compiladores
 
-![Alan Turing](doc/img/turing2.png)
-
 ## Programa
 
-| Unidad |       | Univ  | Contenido                                 | TPs                       |
-| --     | --    | --    | --                                        | --                        |
-| 01     | Intro | TODOS | [Introducción](doc/01-intro.ipynb)        | [TP1](tps/01-intro.ipynb) |
-| 02     | LR    | TODOS | [GR](doc/02-gr.ipynb)                     | [TP2](tps/02-gr.ipynb)    |
-| 02     | LR    | TODOS | [ER](doc/03-er.ipynb)                     | [TP3](tps/03-er.ipynb)    |
-| 02     | LR    | TODOS | [AF](doc/04-af.ipynb)                     | [TP4](tps/04-af.ipynb)    |
-| 02     | LR    | TODOS | [Alg AF](doc/05-algaf.ipynb)              | [TP5](tps/05-algaf.ipynb) |
-| 03     | LIC   | TODOS | [GIC](doc/06-gic.ipynb)                   | [TP6](tps/06-gic.ipynb)   |
-| 03     | LIC   | TODOS | [AP](doc/07-ap.ipynb)                     | [TP7](tps/07-ap.ipynb)    |
-| 03     | LIC   | UNO   | [Parsers](doc/08-parsers-contenido.md)    | [TP8](tps/08-parsers.md)  |
-| 03     | LIC   | UNO   | [LL](doc/09-asd-contenido.md)             | [TP9](tps/09-asd.md)      |
-| 03     | LIC   | UNO   | [LR](doc/10-asa-contenido.md)             | [TP10](tps/10-asa.md)     |
-| 04     | MT    | TODOS | [MT](doc/11-mt-contenido.md)              | [TP11](tps/11-mt.md)      |
+| Unidad |       | Univ   | Contenido                                 | TPs                                |
+| --     | --    | --     | --                                        | --                                 |
+| 01     | Intro | TODOS  | [Introducción](doc/01-intro.ipynb)        | [TP Intro](tps/01-intro.ipynb)     |
+| 01     | Trad  | UNAHUR | [Traducción](doc/02-app.ipynb)            | [TP Trad](tps/02-app.ipynb)        |
+| 02     | LR    | TODOS  | [GR](doc/03-gr.ipynb)                     | [TP GR](tps/03-gr.ipynb)           |
+| 02     | LR    | TODOS  | [ER](doc/04-er.ipynb)                     | [TP ER](tps/04-er.ipynb)           |
+| 02     | LR    | TODOS  | [AF](doc/05-af.ipynb)                     | [TP AF](tps/05-af.ipynb)           |
+| 02     | LR    | TODOS  | [Alg AF](doc/06-algaf.ipynb)              | [TP Alg AF](tps/06-algaf.ipynb)    |
+| 02     | LR    | UNAHUR | [Scanner](doc/07-scanner.ipynb)           | [TP Scanner](tps/07-scanner.ipynb) |
+| 03     | LIC   | TODOS  | [GIC](doc/08-gic.ipynb)                   | [TP GIC](tps/08-gic.ipynb)         |
+| 03     | LIC   | TODOS  | [AP](doc/09-ap.ipynb)                     | [TP AP](tps/09-ap.ipynb)           |
+| 03     | LIC   | TODOS  | [Parsers](doc/10-parsers.ipynb)           | [TP Parser](tps/10-parsers.ipynb)  |
+| 03     | LIC   | UNAHUR | [Tools](doc/11-tools.ipynb)               | [TP Tools](tps/11-tools.ipynb)     |
+| 03     | LIC   | TODOS  | [ASDB](doc/12-asdb.ipynb)                 | [TP ASDB](tps/12-asdb.ipynb)       |
+| 03     | LIC   | UNAHUR | [ASDP](doc/13-asdp.ipynb)                 | [TP ASDP](tps/13-asdp.ipynb)       |
+| 03     | LIC   | TODOS  | [ASAB](doc/14-asab.ipynb)                 | [TP ASAB](tps/14-asab.ipynb)       |
+| 03     | LIC   | UNAHUR | [ASAP](doc/15-asap.ipynb)                 | [TP ASAP](tps/15-asap.ipynb)       |
+| 04     | SEM   | UNAHUR | [TT/TS](doc/16-tablas.ipynb)              | [TP TT/TS](tps/16-tablas.ipynb)    |
+| 04     | SEM   | UNAHUR | [SEM](doc/17-sem.ipynb)                   | [TP SEM](tps/17-sem.ipynb)         |
+| 05     | GEN   | UNAHUR | [GEN](doc/18-gen.ipynb)                   |                                    |
+| 06     | MT    | TODOS  | [MT](doc/19-mt.ipynb)                     | [TP MT](tps/19-mt.ipynb)           |
 
 ## Bibliografía
 
@@ -72,24 +78,24 @@
 
 ## Cronograma UNO
 
-| **Clase** | **Fecha** | **Tema**                                                   | **TP**         |
-| --        | --        | --                                                         | --             |
-| 01        | 18/03     | Presentación. Lenguajes Formales. Clasificación de Chomsky | TP1            |
-| 02        | 25/03     | Lenguajes Regulares. GR. ER                                | TP2, TP3       |
-| 03        | 01/04     | AF                                                         | TP4            |
-| 04        | 08/04     | Algoritmos. L Pumping LR                                   | TP5            |
-| 05        | 15/04     | Repaso. Modelo Tipo Parcial                                | TP1 a TP5      |
-| 06        | 22/04     | **1er. Parcial**                                           |                |
-| 07        | 29/04     | Lenguajes Incontextuales: GIC, FNC, FNG, FNB               | TP6            |
-| 08        | 06/05     | AP. L Pumping LIC                                          | TP7            |
-| 09        | 13/05     | Parser LL y LR con retroceso. **Enunciado del TP**         | TP8, TP9, TP10 |
-| 10        | 20/05     | Práctica GIC, AP, LL, LR                                   | TP6 a TP10     |
-| 11        | 27/05     | MT                                                         | TP11           |
-| 12        | 03/06     | Práctica MT                                                | TP11           |
-| 13        | 10/06     | Repaso. Modelo Tipo Parcial. **Entrega TP**                | TP6 a TP11     |
-| 14        | 17/06     | **2do. Parcial**                                           |                |
-| 15        | 24/06     | Repaso para recuperatorio                                  |                |
-| 16        | 01/07     | **Recuperatorios. Entrega TP**. Cierre de Notas            |                |
+| **Clase** | **Fecha** | **Tema**                                         |
+| --        | --        | --                                               |
+| 01        | 18/03     | Presentación. LF. Chomsky                        |
+| 02        | 25/03     | LR: GR. ER                                       |
+| 03        | 01/04     | AF                                               |
+| 04        | 08/04     | Alg AF. L Pumping LR                             |
+| 05        | 15/04     | Repaso. Modelo Tipo Parcial                      |
+| 06        | 22/04     | **1er. Parcial**                                 |
+| 07        | 29/04     | LIC: GIC, FNC, FNG, FNB                          |
+| 08        | 06/05     | AP. L Pumping LIC                                |
+| 09        | 13/05     | Parsers: ASDB y ASAB. **Enunciado del TP**       |
+| 10        | 20/05     | Práctica GIC, AP, ASDB y ASAB                    |
+| 11        | 27/05     | MT                                               |
+| 12        | 03/06     | Práctica MT                                      |
+| 13        | 10/06     | Repaso. Modelo Tipo Parcial. **Entrega TP**      |
+| 14        | 17/06     | **2do. Parcial**                                 |
+| 15        | 24/06     | Repaso para recuperatorio                        |
+| 16        | 01/07     | **Recuperatorios. Entrega TP**. Cierre de Notas  |
 
 ## Criterios de evaluación UNO
 
