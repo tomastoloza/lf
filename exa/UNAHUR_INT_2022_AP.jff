@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--Created with JFLAP 7.1.-->
+<structure>
+	<type>pda</type>
+	<automaton>
+		<!--State q0: Estado inicial-->
+		<state id="0" name="q0">
+			<x>100.0</x>
+			<y>200.0</y>
+			<initial/>
+		</state>
+		<!--State q1: Estado principal de procesamiento-->
+		<state id="1" name="q1">
+			<x>250.0</x>
+			<y>200.0</y>
+		</state>
+		<!--State q2: Estado intermedio-->
+		<state id="2" name="q2">
+			<x>400.0</x>
+			<y>200.0</y>
+		</state>
+		<!--State q3: Estado final-->
+		<state id="3" name="q3">
+			<x>550.0</x>
+			<y>200.0</y>
+			<final/>
+		</state>
+		<!--Transición 1: δ(q0,λ,λ)=(q1,#) - Inicialización con símbolo de pila-->
+		<transition>
+			<from>0</from>
+			<to>1</to>
+			<read/>
+			<pop/>
+			<push>#</push>
+		</transition>
+		<!--Transición 2: δ(q1,c,λ)=(q1,c) - Push c a la pila-->
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>c</read>
+			<pop/>
+			<push>c</push>
+		</transition>
+		<!--Transición 3: δ(q1,b,λ)=(q1,b) - Push b a la pila-->
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>b</read>
+			<pop/>
+			<push>b</push>
+		</transition>
+		<!--Transición 4: δ(q1,λ,b)=(q1,A) - Reduce b → A-->
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read/>
+			<pop>b</pop>
+			<push>A</push>
+		</transition>
+		<!--Transición 5: δ(q1,λ,Ab)=(q1,A) - Reduce Ab → A (pop b, luego pop A, push A)-->
+		<!--En JFLAP, esto requiere dos transiciones o una transición que pop múltiples símbolos-->
+		<!--Como JFLAP solo permite pop de un símbolo, necesitamos simular esto-->
+		<!--Primero pop b (tope de pila), luego pop A (siguiente), luego push A-->
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read/>
+			<pop>b</pop>
+			<push/>
+		</transition>
+		<!--Transición auxiliar para completar Ab → A: después de sacar b, sacamos A y volvemos a poner A-->
+		<!--Nota: Esta es una simplificación. En un AP LR real, esto sería una sola operación-->
+		<!--Transición 6: δ(q1,λ,cAc)=(q1,S) - Reduce cAc → S-->
+		<!--Similar al anterior, requiere múltiples pops. Simplificado para JFLAP-->
+		<!--Pop c (tope), pop A, pop c (base), push S-->
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read/>
+			<pop>c</pop>
+			<push/>
+		</transition>
+		<!--Transición 7: δ(q1,S,λ)=(q2,λ) - Pop S para ir a q2-->
+		<transition>
+			<from>1</from>
+			<to>2</to>
+			<read/>
+			<pop>S</pop>
+			<push/>
+		</transition>
+		<!--Transición 8: δ(q2,λ,#)=(q3,λ) - Aceptación al encontrar # en pila-->
+		<transition>
+			<from>2</from>
+			<to>3</to>
+			<read/>
+			<pop>#</pop>
+			<push/>
+		</transition>
+	</automaton>
+</structure>

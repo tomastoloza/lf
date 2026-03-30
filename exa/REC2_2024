@@ -1,0 +1,104 @@
+
+1. Diséñese GIC bien formada para 
+
+Es el lenguaje de todas las cadenas sobre {a, b, c}* donde la cantidad de a y b son iguales o la cantidad de b es menor o igual que la de c.
+L = {a^n b^m c^k / n, m, k >= 0; n = m v m <= k}
+L = {lalolambda, ab, aabb, abcccc}
+
+S2 -> lambda | AC
+A -> aAb | ab
+C -> cC | c
+
+S1 -> DB
+D -> aD | a
+B -> bBC | C
+C -> cC | c
+
+S -> lambda | AC | DB
+A -> aAb | ab
+B -> bBC | C
+D -> aD | a
+C -> cC | c
+
+
+
+1. Diséñese AP por vaciado de pila (algoritmo) para 
+L = {0^i 1^j 2^k / i, j, k >= 0; k + j = i v k + i = j}
+01 02 0012 000112 0011 00002222 000122
+
+S -> lambda | A | B
+A -> 0A1 | 01
+B -> 0A2 | 0B2 | 02
+D -> 2
+
+000122 > S > B > 0B2 > 00A22 > 000122
+000112 > S > B > 0A2 > 00A12 > 000112
+
+lambda 01 12 0112 011122 001112
+
+S -> lambda | A | B | AB
+A -> 0A1 | 01
+B -> 1B2 | 12
+----
+S -> lambda | A | B | C | D | CD
+A -> 0AU | 0U
+B -> 0AV | 0BV | 0V
+C -> 0CU | 0U
+D -> 1DV | 1V
+U -> 1
+V -> 2
+
+S -> lambda | 0AU | 0U | 0AV | 0BV | 0V | 0CU | 1DV | 1V | 0CUD | 0UD
+B -> 0BV | 0V | 0AV 
+A -> 0AU | 0U
+C -> 0CU | 0U
+D -> 1DV | 1V
+U -> 1
+V -> 2
+
+
+Q = {q0}
+F = {}
+Σ = {0, 1, 2}
+q0 = q0
+p = S
+Γ = {S,B,A,C,D,U,V}
+d = {
+d(q0, 0, S) = (q0, AU),
+d(q0, 0, S) = (q0, U)
+d(q0, 0, S) = (q0, AV),
+d(q0, 0, S) = (q0, BV),
+d(q0, 0, S) = (q0, V)
+d(q0, 0, S) = (q0, CU),
+d(q0, 1, S) = (q0, DV),
+d(q0, 1, S) = (q0, V)
+d(q0, 0, S) = (q0, CUD),
+d(q0, 0, S) = (q0, UD),
+d(q0, 0, B) = (q0, BV),
+d(q0, 0, B) = (q0, V)
+d(q0, 0, B) = (q0, AV),
+d(q0, 0, A) = (q0, AU),
+d(q0, 0, A) = (q0, 0U),
+d(q0, 0, C) = (q0, CU),
+d(q0, 0, C) = (q0, 0U),
+d(q0, 0, A) = (q0, AU),
+d(q0, 1, D) = (q0, DV),
+d(q0, 1, D) = (q0, V)
+d(q0, 1, U) = (q0, lambda),
+d(q0, 2, V) = (q0, lambda)
+}
+
+1. Determínese por comprensión simbólica L aceptado por MT sobre Σ = {if, for}
+
+    |  Q  |  if   |  for   |  X   | Y    | B    |
+    | --  |  --   |  --    |  --  | --   | --   |
+    | >q0 | q1XR  | q2YR   | q6XR | q6YR | q6BR |
+    | q1  | q1ifR | q1forR | q3XL | q3YL | q3BL |
+    | q2  | q2ifR | q2forR | q4XL | q4YL | q4BL |
+    | q3  | q5XL  |        | q6XR | q6YR |      |
+    | q4  |       | q5YL   | q6XR | q6YR |      |
+    | q5  | q5ifL | q5forL | q0XR | q0YR |      |
+    | *q6 |       |        |      |      |      |
+
+L = {ww^R / w e {if,for}*}
+---

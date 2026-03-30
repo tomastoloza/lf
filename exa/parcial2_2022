@@ -1,0 +1,69 @@
+
+
+1. [2 puntos] - Diséñese una GIC para L = {a^n b^m / n <> m; n,m > 0}
+L ={abb, aab,  aaab, abbb, }
+
+S -> aSb | aAb | aBb
+A -> a | aA
+B -> b | bB
+
+aabbb > S > aSb > aaBbb > aabbb
+abb > S > aBb > abb
+aab > S > aAb > aab
+
+1. [2 puntos] - Diseñese una GIC en FNC para L = {bcc, abccc, abbccccc, aabcccc, aabbcccccc, aaaaabccccccc, ...}
+
+L = {a^nb^mc^o / n>=0, m>=1, o>=2}
+
+S -> BD | AE
+E -> BD
+C -> c | CC  
+D -> CC
+B -> b | BB
+A -> a | AA
+
+
+1. [2 puntos] - Hágase el reconocimiento de la cadena aaaabc, sobre un AP por vaciado de pila, mostrando en cada paso cómo queda la pila:
+a^ib^jc^k i>j+k 
+L={aab, aaabc, aaaabcc, aaaaabbcc, aaaaaabbccc}
+    S -> AB
+    A -> aA | a
+    B -> aBc | C
+    C -> aCb | ab
+
+
+    S -> aB | aAB
+    A -> aA | a
+    B -> aBE | aCD | aD
+    C -> aCD | aD
+    D -> b
+    E -> c
+
+Pila   | Cadena    | Transicao
+S      |  aaaabc     | σ(q0, a, S)= (q0, AB)
+BA      |  aaabc     | σ(q0, a, A)= (q0, lambda)
+B      |  aabc     | σ(q0, a, B)= (q0, BE)
+EB      | abc       | σ(q0, a, B)= (q0, D)
+ED      | bc        | σ(q0, b, D)= (q0, lambda)
+E      | c        | σ(q0, c, E)= (q0, lambda)
+lambda  |   lambda  | acceptao
+
+
+
+1. [2 puntos] - Determínese si las siguientes cadenas pertenecen o no al lenguaje aceptado por la MT, y defínase por comprensión simbólica el lenguaje aceptado por la misma:
+
+    | Q | a | b | B |
+    | -- | -- | -- | -- |
+    | >1 | - | - | 2BR |
+    | 2 | 3aR | 2bR | - |
+    | 3 | 3aR | 4bR | - |
+    | 4 | 5aR | 2bR | - |
+    | *5 | - | - | - |
+
+    1. ab
+    1. bbaba
+    1. bbab
+    1. aaaba
+
+
+---

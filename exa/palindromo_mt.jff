@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><!--Created with JFLAP 7.1.--><structure>
+	<type>turing</type>
+	<tapes>2</tapes>
+	<automaton>
+		<!--The list of states.-->
+		<state id="0" name="qc">
+			<x>150.0</x>
+			<y>200.0</y>
+			<initial/>
+		</state>
+		<state id="1" name="qr">
+			<x>350.0</x>
+			<y>200.0</y>
+		</state>
+		<state id="2" name="qt">
+			<x>550.0</x>
+			<y>200.0</y>
+		</state>
+		<state id="3" name="qa">
+			<x>750.0</x>
+			<y>200.0</y>
+			<final/>
+		</state>
+		<!--The list of transitions.-->
+		<!-- qc,0,_ -> qc,0,0,>,> -->
+		<transition>
+			<from>0</from>
+			<to>0</to>
+			<read>0</read>
+			<write>0</write>
+			<move>R</move>
+			<read tape="2">~</read>
+			<write tape="2">0</write>
+			<move tape="2">R</move>
+		</transition>
+		<!-- qc,1,_ -> qc,1,1,>,> -->
+		<transition>
+			<from>0</from>
+			<to>0</to>
+			<read>1</read>
+			<write>1</write>
+			<move>R</move>
+			<read tape="2">~</read>
+			<write tape="2">1</write>
+			<move tape="2">R</move>
+		</transition>
+		<!-- qc,_,_ -> qr,_,_,-,< -->
+		<transition>
+			<from>0</from>
+			<to>1</to>
+			<read>~</read>
+			<write>~</write>
+			<move>S</move>
+			<read tape="2">~</read>
+			<write tape="2">~</write>
+			<move tape="2">L</move>
+		</transition>
+		<!-- qr,_,0 -> qr,_,0,-,< -->
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>~</read>
+			<write>~</write>
+			<move>S</move>
+			<read tape="2">0</read>
+			<write tape="2">0</write>
+			<move tape="2">L</move>
+		</transition>
+		<!-- qr,_,1 -> qr,_,1,-,< -->
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>~</read>
+			<write>~</write>
+			<move>S</move>
+			<read tape="2">1</read>
+			<write tape="2">1</write>
+			<move tape="2">L</move>
+		</transition>
+		<!-- qr,_,_ -> qt,_,_,<,> -->
+		<transition>
+			<from>1</from>
+			<to>2</to>
+			<read>~</read>
+			<write>~</write>
+			<move>L</move>
+			<read tape="2">~</read>
+			<write tape="2">~</write>
+			<move tape="2">R</move>
+		</transition>
+		<!-- qt,0,0 -> qt,0,0,<,> -->
+		<transition>
+			<from>2</from>
+			<to>2</to>
+			<read>0</read>
+			<write>0</write>
+			<move>L</move>
+			<read tape="2">0</read>
+			<write tape="2">0</write>
+			<move tape="2">R</move>
+		</transition>
+		<!-- qt,1,1 -> qt,1,1,<,> -->
+		<transition>
+			<from>2</from>
+			<to>2</to>
+			<read>1</read>
+			<write>1</write>
+			<move>L</move>
+			<read tape="2">1</read>
+			<write tape="2">1</write>
+			<move tape="2">R</move>
+		</transition>
+		<!-- qt,_,_ -> qa,_,_,-,- -->
+		<transition>
+			<from>2</from>
+			<to>3</to>
+			<read>~</read>
+			<write>~</write>
+			<move>S</move>
+			<read tape="2">~</read>
+			<write tape="2">~</write>
+			<move tape="2">S</move>
+		</transition>
+	</automaton>
+</structure>

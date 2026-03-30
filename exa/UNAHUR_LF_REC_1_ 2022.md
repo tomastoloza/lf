@@ -32,17 +32,17 @@
 
     * **Solución:**
 
-    | Q | L | D |
-    | -- | -- | -- |
+    | Q    | L  | D  |
+    |------|----|----|
     | >*q0 | q1 | q2 |
-    | q1 | q0 | q3 |
-    | q2 | q3 | q0 |
-    | q3 | q2 | q1 |
+    | q1   | q0 | q3 |
+    | q2   | q3 | q0 |
+    | q3   | q2 | q1 |
 
 1. [3.3 puntos] - Diseñese la ER del siguiente lenguaje L = {wc^(3n) / w ∈ {unahur, uba} ^ la cantidad de unahur es par ^ n >= 0}
 
     * **Solución:**
-    * (uba\*unahuruba\*unahuruba\*)\*(ccc)\*
+    * (b*ab*ab*)*(ccc)*
 
 1. [3.3 puntos] - Diseñese una GR para el lenguaje formado por palabras en {a, b} de longitud par terminadas en a.
 

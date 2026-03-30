@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--Created with JFLAP 7.1.-->
+<structure>
+	<type>turing</type>
+	<automaton>
+		<!--State q0: Estado inicial-->
+		<state id="0" name="q0">
+			<x>100.0</x>
+			<y>200.0</y>
+			<initial/>
+		</state>
+		<!--State q1-->
+		<state id="1" name="q1">
+			<x>250.0</x>
+			<y>200.0</y>
+		</state>
+		<!--State q2-->
+		<state id="2" name="q2">
+			<x>400.0</x>
+			<y>100.0</y>
+		</state>
+		<!--State q3-->
+		<state id="3" name="q3">
+			<x>400.0</x>
+			<y>300.0</y>
+		</state>
+		<!--State q4-->
+		<state id="4" name="q4">
+			<x>250.0</x>
+			<y>350.0</y>
+		</state>
+		<!--State q5-->
+		<state id="5" name="q5">
+			<x>550.0</x>
+			<y>100.0</y>
+		</state>
+		<!--State q6-->
+		<state id="6" name="q6">
+			<x>550.0</x>
+			<y>300.0</y>
+		</state>
+		<!--State q7: Estado final-->
+		<state id="7" name="q7">
+			<x>700.0</x>
+			<y>200.0</y>
+			<final/>
+		</state>
+		<!--Transiciones desde q0-->
+		<!--q0: (q1,0,S) cuando lee 0-->
+		<transition>
+			<from>0</from>
+			<to>1</to>
+			<read>0</read>
+			<write>0</write>
+			<move>S</move>
+		</transition>
+		<!--q0: (q1,1,S) cuando lee 1-->
+		<transition>
+			<from>0</from>
+			<to>1</to>
+			<read>1</read>
+			<write>1</write>
+			<move>S</move>
+		</transition>
+		<!--Transiciones desde q1-->
+		<!--q1: (q3,#,R) cuando lee 0-->
+		<transition>
+			<from>1</from>
+			<to>3</to>
+			<read>0</read>
+			<write>#</write>
+			<move>R</move>
+		</transition>
+		<!--q1: (q2,#,R) cuando lee 1-->
+		<transition>
+			<from>1</from>
+			<to>2</to>
+			<read>1</read>
+			<write>#</write>
+			<move>R</move>
+		</transition>
+		<!--q1: (q7,#,S) cuando lee #-->
+		<transition>
+			<from>1</from>
+			<to>7</to>
+			<read>#</read>
+			<write>#</write>
+			<move>S</move>
+		</transition>
+		<!--Transiciones desde q2-->
+		<!--q2: (q2,0,R) cuando lee 0-->
+		<transition>
+			<from>2</from>
+			<to>2</to>
+			<read>0</read>
+			<write>0</write>
+			<move>R</move>
+		</transition>
+		<!--q2: (q2,1,R) cuando lee 1-->
+		<transition>
+			<from>2</from>
+			<to>2</to>
+			<read>1</read>
+			<write>1</write>
+			<move>R</move>
+		</transition>
+		<!--q2: (q5,#,L) cuando lee #-->
+		<transition>
+			<from>2</from>
+			<to>5</to>
+			<read>#</read>
+			<write>#</write>
+			<move>L</move>
+		</transition>
+		<!--Transiciones desde q3-->
+		<!--q3: (q3,0,R) cuando lee 0-->
+		<transition>
+			<from>3</from>
+			<to>3</to>
+			<read>0</read>
+			<write>0</write>
+			<move>R</move>
+		</transition>
+		<!--q3: (q3,1,R) cuando lee 1-->
+		<transition>
+			<from>3</from>
+			<to>3</to>
+			<read>1</read>
+			<write>1</write>
+			<move>R</move>
+		</transition>
+		<!--q3: (q6,#,L) cuando lee #-->
+		<transition>
+			<from>3</from>
+			<to>6</to>
+			<read>#</read>
+			<write>#</write>
+			<move>L</move>
+		</transition>
+		<!--Transiciones desde q4-->
+		<!--q4: (q4,0,L) cuando lee 0-->
+		<transition>
+			<from>4</from>
+			<to>4</to>
+			<read>0</read>
+			<write>0</write>
+			<move>L</move>
+		</transition>
+		<!--q4: (q4,1,L) cuando lee 1-->
+		<transition>
+			<from>4</from>
+			<to>4</to>
+			<read>1</read>
+			<write>1</write>
+			<move>L</move>
+		</transition>
+		<!--q4: (q1,#,R) cuando lee #-->
+		<transition>
+			<from>4</from>
+			<to>1</to>
+			<read>#</read>
+			<write>#</write>
+			<move>R</move>
+		</transition>
+		<!--Transiciones desde q5-->
+		<!--q5: (q4,#,L) cuando lee 1-->
+		<transition>
+			<from>5</from>
+			<to>4</to>
+			<read>1</read>
+			<write>#</write>
+			<move>L</move>
+		</transition>
+		<!--q5: (q7,#,S) cuando lee #-->
+		<transition>
+			<from>5</from>
+			<to>7</to>
+			<read>#</read>
+			<write>#</write>
+			<move>S</move>
+		</transition>
+		<!--Transiciones desde q6-->
+		<!--q6: (q4,#,L) cuando lee 0-->
+		<transition>
+			<from>6</from>
+			<to>4</to>
+			<read>0</read>
+			<write>#</write>
+			<move>L</move>
+		</transition>
+		<!--q6: (q7,#,S) cuando lee #-->
+		<transition>
+			<from>6</from>
+			<to>7</to>
+			<read>#</read>
+			<write>#</write>
+			<move>S</move>
+		</transition>
+	</automaton>
+</structure>

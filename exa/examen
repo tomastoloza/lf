@@ -1,0 +1,196 @@
+1. [2 puntos] Dada la GR <{p, q}, 
+ {U, V, W, T, X, Y, Z}, T,
+ {
+Z -> pZ,
+Z -> qZ,
+Y -> qY,
+Y -> pZ,
+X -> qW,
+X -> pZ,
+W -> qX,
+W -> pZ,
+V -> pU,
+V -> qW,
+U -> pV,
+U -> qY,
+T -> pU,
+Z -> p,
+Y -> p,
+X -> q,
+W -> p,
+Z -> q,
+V -> q,
+X -> p
+}>,
+
+T -> pU
+U -> pV|qY
+V -> pU|qW|q
+Y -> qY|pZ|p
+W -> qX|pZ|p
+X -> qW|pZ|p|q
+Z -> pZ|qZ|p|q
+
+
+pU>ppV>ppq
+pU>ppV>ppqW>ppqp
+pU>ppV>ppqW>ppqqX>ppqqqW>ppqqqpZ>ppqqqpp> termina con (p|q)*
+pU>ppV>ppqW>ppqqX>ppqqqW>ppqqqqX>ppqqqqp>
+
+pU>pqY>pqp
+pU>pqY>pqpZ>pqpp
+pU>pqY>pqpZ>pqpq
+pU>pqY>pqpZ>pqppp
+
+pU>ppV>pppU>ppppV>pppppq
+pU>ppV>pppU>ppppV>ppppppU>pppppppV>pppppppq
+
+T -> pU
+U -> pV
+V -> pU|qW|q
+W -> qX|pZ|p
+X -> qW|pZ|p|q
+Z -> pZ|qZ|p|q
+
+pU>ppV>pppU>ppppV>pppppq
+pU>ppV>pppU>ppppV>ppppppU>ppppppU>pppppppV>pppppppq
+
+L1=p^5p^2k / k>=0
+
+
+T -> pU
+U -> qY
+Y -> qY|pZ|p
+W -> qX|pZ|p
+X -> qW|pZ|p|q
+Z -> pZ|qZ|p|q
+
+pU>pqY>pqqY>pqqp
+pU>pqY>pqqY>pqqpZ>pqqp(p|q)*
+pU>pqY>pqqY>pqqqY>
+
+
+L1=p^5p^2k / k>=0
+L2=pq^m / m>0
+L3=p(p|q)^n / n>=0
+
+(L1 U L2) L3
+
+
+
+    definí por comprensión simbólica el lenguaje generado. Expresalo como unión de lenguajes
+
+    L = {p^n q^m / n >= 2, m >= 1} . {p^n / n >= 0, n != 3}
+
+
+
+    2. **[2 puntos]** Dado $L = \{w / w$ tiene al menos tres $()\} \cup \{w / w$ tiene un número impar de $()\}$, diséñese el AFD (sólo grafo) que reconoce las palabras de $L^c$ con $\Sigma = \{(), \{\}, []\}$
+
+
+    3. **[2 puntos]** Dado $L = \{$
+        cada par de $class$ adyacentes 
+        aparece antes de cualquier par de $def$ adyacentes
+        $\}$ 
+        con $\Sigma = \{def, class\}$,
+         diséñese usando operadores básicos la ER que lo representa. No usar más de 10 operadores
+    class=a
+    def=b
+
+    L={lambda, class, def, classclass, classdef, classclassdef, classclassdefdef}
+    L'={lambda,a,b,aa,ab,aab,aabb}
+
+
+    (a|ba)*|b|a*(aabb)b*
+    (class|defclass)*|def|class*(classclassdefdef)def*
+
+
+    4. [2 puntos] Dado 
+    L = {w1 w2 w3 / w1, w3 ∈ {0,1}* ; w2 ∈ {00, 11}}, 
+    diseñe la GR que genera las palabras del lenguaje 
+    con Σ = {0,1}. 
+
+    ER  (0|1)*(00|11)(0|1)*
+
+    GR
+    S -> 0A | 1B | 0S | 1S
+    A -> 0 | 0C
+    B -> 1  | 1C
+    C -> 0C | 0
+    D -> 1D | 1
+
+
+
+    5. [2 puntos] Dado 
+    L = {1222^n3^m / n >= 0; m >= 1}
+     U 
+     {12^n3(33)^m / n >= 1; m >= 0},
+      diseñe la GR que genera las palabras del lenguaje con Σ = {1, 2, 3}.
+
+
+      L1=1222*33*
+      L2=122*3(33)*
+    
+    GR       L1=1222*33*
+    S1 -> 1A1
+    A1 -> 2B1
+    B1 -> 2C1 
+    C1 -> 2C1 | 3D1
+    D1 -> 3D1 | 31
+
+    GR 2       L2=122*3(33)*
+    S2->1A2
+    A2->2B2
+    B2->2B2 | 3C2 | 3
+    C2 -> 3D2
+    D2 -> 3C2 | 32
+
+    122333
+    S>1A>12B>122B>1223C>12233B>122333
+    12233333
+    S>1A>12B>122B>1223C>12233B>122333C>1223333C>12233333B>122333333>
+
+    S -> 1A1|1
+    A1 -> 2B1
+    B1 -> 2C1 
+    C1 -> 2C1 | 3D1
+    D1 -> 3D1 | 3
+    A2->2B2
+    B2->2B2 | 3C2 | 3
+    C2 -> 3D2
+    D2 -> 3C2 | 3
+
+
+    **Teórico**: Ejemplifíquese tres AF equivalentes que reconocen el lenguaje universal sobre un alfabeto no ambiguo con más de 2 símbolos
+
+    1. L1=p^5p^2k / k>=0
+       L2=pq^m / m>0
+       L3=p(p|q)^n / n>=0
+       (L1 U L2) L3
+
+    2. δ	()	{}	[]
+       q0	q1	q0	q0
+       q1	q2	q1	q1
+       q2	q3	q2	q2
+       q3	q2	q3	q3
+       δ	()	{}	[]
+       q0	q1	q0	q0
+       q1	q2	q1	q1
+       q2	q3	q2	q2
+       q3	q4	q3	q3
+       q4	q4	q4	q4
+    3.     (class|defclass)*|def|class*(classclassdefdef)def*
+    4.     S -> 0A | 1B | 0S | 1S
+           A -> 0 | 0C
+           B -> 1  | 1C
+           C -> 0C | 0
+           D -> 1D | 1
+
+    5.     S -> 1A1|1
+           A1 -> 2B1
+           B1 -> 2C1
+           C1 -> 2C1 | 3D1
+           D1 -> 3D1 | 3
+           A2->2B2
+           B2->2B2 | 3C2 | 3
+           C2 -> 3D2
+           D2 -> 3C2 | 3
